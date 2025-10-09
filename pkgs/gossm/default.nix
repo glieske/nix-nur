@@ -54,5 +54,7 @@ stdenvNoCC.mkDerivation {
       "x86_64-darwin"
       "x86_64-linux"
     ];
+    mainProgram = "gossm";
+    maintainers = with lib.maintainers; [ glieske ];
   };
 }
