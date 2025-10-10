@@ -9,22 +9,22 @@ system ? builtins.currentSystem
 }:
 let
   shaMap = {
-    x86_64-linux = "0wcqp3rjmgq44mvapjd4kwbivhpcpbbf4w1ghwy8ivrdajgk75x2";
-    aarch64-linux = "0wg6k9blp0f3b9p5b3xffw431qakqiaqghkn7264991viv84b9cd";
-    x86_64-darwin = "1hi2m4k3x9y4d4wchdvvr74jdrk2vpv5gi0sxb9qksqqn1zhgifb";
-    aarch64-darwin = "0x2kqv0bavqbchb14zmvdi5af5giap612dvdgzz2df5yi17bb1c5";
+    x86_64-linux = "0ghzhg0z84iglbf0k2illgpc29xwz4dsx5pm1jcc0vinvhrjda2l";
+    aarch64-linux = "1bi7nyzlmmfflvbmk6g692zcvx0v87inpmgj5i164ywjgc26ssbm";
+    x86_64-darwin = "1gigskjxhifyx45rj6sirmllk2nbgs1vxr01zzwkrwx0nqx68lj9";
+    aarch64-darwin = "06vvdw7ls6xyfb8lmpd68b69rgjij4f6f7ggyy7ydi0ccs2xwhqh";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/glieske/gossm/releases/download/v1.6.18/gossm_1.6.18_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/glieske/gossm/releases/download/v1.6.18/gossm_1.6.18_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/glieske/gossm/releases/download/v1.6.18/gossm_1.6.18_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/glieske/gossm/releases/download/v1.6.18/gossm_1.6.18_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/glieske/gossm/releases/download/v1.6.23/gossm_1.6.23_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/glieske/gossm/releases/download/v1.6.23/gossm_1.6.23_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/glieske/gossm/releases/download/v1.6.23/gossm_1.6.23_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/glieske/gossm/releases/download/v1.6.23/gossm_1.6.23_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "gossm";
-  version = "1.6.18";
+  version = "1.6.23";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
@@ -54,7 +54,5 @@ stdenvNoCC.mkDerivation {
       "x86_64-darwin"
       "x86_64-linux"
     ];
-
-    mainProgram = "gossm";
   };
 }
